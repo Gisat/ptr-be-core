@@ -50,6 +50,9 @@ export { type Nullable, type Nullish, type Unsure, type UsurePromise } from "./g
 // IAM enums — authentication roles and groups shared by identity-aware services
 export { UsedAuthRoles, UsedAuthGroups } from "./globals/iam/enums.iam.js";
 
+// HTTP header enums — request/response header names and values shared across services and apps
+export { UsedHeaderNames, UsedHeaderValues } from "./globals/http/enums.headers.js";
+
 // Panther graph model — labels for nodes, edges, datasources and timeseries steps
 export { UsedDatasourceLabels, UsedEdgeLabels, UsedNodeLabels, UsedTimeseriesSteps } from "./globals/panther/enums.panther.js";
 

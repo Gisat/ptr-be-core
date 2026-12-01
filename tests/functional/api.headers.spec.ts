@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { UsedHeaderNames, UsedHeaderValues } from "../../src/node/api/enums.http.headers"
+import { UsedHeaderNames, UsedHeaderValues } from "../../src/globals/http/enums.headers"
 
 describe("HTTP header enums", () => {
 
