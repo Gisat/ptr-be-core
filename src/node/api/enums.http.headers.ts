@@ -4,8 +4,7 @@
 export enum UsedHeaderNames {
   IgnoreCache = "ignore-cache",
   ResultFrom = "result-from",
-  Sid = "sid",
-  SessionId = "x-session-id"
+  Sid = "sid"
 }
 
 /**

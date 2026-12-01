@@ -8,12 +8,11 @@ describe("HTTP header enums", () => {
     expect(UsedHeaderNames.IgnoreCache).toBe("ignore-cache")
     expect(UsedHeaderNames.ResultFrom).toBe("result-from")
     expect(UsedHeaderNames.Sid).toBe("sid")
-    expect(UsedHeaderNames.SessionId).toBe("x-session-id")
   })
 
-  it("UsedHeaderNames has exactly four members", () => {
+  it("UsedHeaderNames has exactly three members", () => {
     const members = Object.keys(UsedHeaderNames).filter(k => Number.isNaN(Number(k)))
-    expect(members).toEqual(["IgnoreCache", "ResultFrom", "Sid", "SessionId"])
+    expect(members).toEqual(["IgnoreCache", "ResultFrom", "Sid"])
   })
 
   it("UsedHeaderValues exposes the result-source values", () => {
