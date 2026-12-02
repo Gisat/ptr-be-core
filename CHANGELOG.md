@@ -1,3 +1,17 @@
+## [60.0.0](https://github.com/Gisat/ptr-be-core/compare/v59.0.0...v60.0.0) (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+* drop duplicate SessionId header, keep Sid
+
+### Features
+
+* add shared SessionId (x-session-id) header name ([6de1838](https://github.com/Gisat/ptr-be-core/commit/6de183855b804e856f930cb1aeae2ee29a8d4c81))
+
+### Code Refactoring
+
+* drop duplicate SessionId header, keep Sid ([38cc096](https://github.com/Gisat/ptr-be-core/commit/38cc09630e0785a1992a36702b611bd5a634acb0))
+
 ## [59.0.0](https://github.com/Gisat/ptr-be-core/compare/v58.9.0...v59.0.0) (2026-11-25)
 
 ### ⚠ BREAKING CHANGES
