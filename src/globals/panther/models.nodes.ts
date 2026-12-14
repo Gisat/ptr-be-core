@@ -2,13 +2,12 @@ import { HasGeometry, HasInterval, HasLevels, HasConfiguration, HasUnits } from 
 import { UsedNodeLabels, UsedDatasourceLabels } from "./enums.panther.js"
 import { HasBands, HasColor, HasDocumentId, HasSpecificName, HasTimeseries, HasUrl } from "./models.nodes.properties.datasources.js"
 import { Nullable } from "../coding/code.types.js"
-import { UsedAuthGroups, UsedAuthRoles } from "../iam/enums.iam.js"
 
 /**
  * Base graph node shared by all metadata entities.
  * Every entity has labels, a unique key, display/internal names, a description,
  * arbitrary extras (persisted as a JSON string), a last-updated timestamp, and
- * ownership/access-control fields (owner, roles, groups).
+ * ownership/access-control fields (owner and data-range tags).
  */
 export interface PantherEntity {
     labels: Array<string | UsedNodeLabels | UsedDatasourceLabels>,
@@ -19,8 +18,13 @@ export interface PantherEntity {
     extras: Nullable<string>,
     lastUpdatedAt: number,
     owner: Nullable<string>,
-    roles: Array<UsedAuthRoles>,
-    groups: Array<UsedAuthGroups>,
+
+    /**
+     * Data-range tags used for permission matching, e.g. `public` or a Panther
+     * node label. A caller may read the entity when one of these tags is covered
+     * by one of the caller's permissions.
+     */
+    groups: Array<string>,
 }
 
 /**
