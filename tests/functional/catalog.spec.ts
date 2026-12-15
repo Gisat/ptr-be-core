@@ -4,7 +4,7 @@ import {
   USED_METADATA_LABEL_PERMISSIONS,
   USED_PERMISSION_CATALOG,
   USED_PERMISSIONS,
-} from "../../src/globals/iam/catalog"
+} from "../../src/globals/iam/permissions"
 import { UsedNodeLabels } from "../../src/globals/panther/enums.panther"
 
 describe("Permission catalog", () => {

@@ -62,14 +62,11 @@ export {
     anyPermissionCovers,
     parsePermissionsArray,
     type ParsedPermission,
-} from "./globals/iam/permissions.js";
-
-export {
     USED_PERMISSIONS,
     USED_METADATA_LABEL_PERMISSIONS,
     USED_PERMISSION_CATALOG,
     isCatalogPermission,
-} from "./globals/iam/catalog.js";
+} from "./globals/iam/permissions.js";
 
 // HTTP header enums — request/response header names and values shared across services and apps
 export { UsedHeaderNames, UsedHeaderValues } from "./globals/http/enums.headers.js";
