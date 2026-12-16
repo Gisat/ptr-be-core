@@ -11,9 +11,12 @@ export type GraphRelation = [string, string]
 /**
  * Edge of the Panther graph model.
  * Connects two graph nodes via a labelled relation with optional properties.
+ * Like nodes, every edge has an owner and data-range tags used for permission matching.
  */
 export interface GraphEdge{
     label: UsedEdgeLabels,
-    edgeNodes: GraphRelation
-    properties: Nullable<FullEdgeProperties>
+    edgeNodes: GraphRelation,
+    properties: Nullable<FullEdgeProperties>,
+    owner: string,
+    groups: string[]
 }

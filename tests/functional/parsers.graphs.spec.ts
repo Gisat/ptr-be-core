@@ -77,6 +77,8 @@ describe("Parse graph structures (nodes and edges)", () => {
       labels: ["application"],
       nameInternal: "test",
       nameDisplay: "test",
+      owner: "user-uuid",
+      groups: ["application"],
       extras: JSON.stringify({ source: "gisat" })
     }
 
@@ -91,6 +93,8 @@ describe("Parse graph structures (nodes and edges)", () => {
       labels: ["application"],
       nameInternal: "test",
       nameDisplay: "test",
+      owner: "user-uuid",
+      groups: ["application"],
       extras: 42
     }
 
@@ -106,6 +110,8 @@ describe("Parse graph structures (nodes and edges)", () => {
       labels: ["application"],
       nameInternal: "test",
       nameDisplay: "test",
+      owner: "user-uuid",
+      groups: ["application"],
       extras: {
         string: "value",
         number: 42,
@@ -170,6 +176,8 @@ describe("Parse graph structures (nodes and edges)", () => {
       labels: ["place"],
       nameInternal: "test",
       nameDisplay: "test",
+      owner: "user-uuid",
+      groups: ["place"],
       bbox: [38.5576397, 35.8561306, 38.5753348, 35.8925169],
       geometry: "{}"
     }
@@ -185,6 +193,8 @@ describe("Parse graph structures (nodes and edges)", () => {
       labels: ["place"],
       nameInternal: "test",
       nameDisplay: "test",
+      owner: "user-uuid",
+      groups: ["place"],
       bbox: "11,22,33,44"
     }
 
@@ -193,6 +203,8 @@ describe("Parse graph structures (nodes and edges)", () => {
       labels: ["place"],
       nameInternal: "test",
       nameDisplay: "test",
+      owner: "user-uuid",
+      groups: ["place"],
       bbox: [11, 22, 33]
     }
 
@@ -211,6 +223,8 @@ describe("Parse graph structures (nodes and edges)", () => {
       labels: ["place"],
       nameInternal: "test",
       nameDisplay: "test",
+      owner: "user-uuid",
+      groups: ["place"],
       geometry: "{}"
     }
 

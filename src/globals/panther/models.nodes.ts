@@ -17,7 +17,7 @@ export interface PantherEntity {
     description: Nullable<string>,
     extras: Nullable<string>,
     lastUpdatedAt: number,
-    owner: Nullable<string>,
+    owner: string,
 
     /**
      * Data-range tags used for permission matching, e.g. `public` or a Panther
