@@ -1,3 +1,13 @@
+## [61.0.0](https://github.com/Gisat/ptr-be-core/compare/v60.0.0...v61.0.0) (2026-12-16)
+
+### ⚠ BREAKING CHANGES
+
+* PantherEntity no longer exposes roles; groups now carries data-range tags used for permission matching. UsedAuthRoles and UsedAuthGroups are removed and replaced by the shared permission grammar, catalog, matching helpers and metadata data-range catalog.
+
+### Features
+
+* replace roles/groups with permission-based IAM ([1142892](https://github.com/Gisat/ptr-be-core/commit/1142892b6979f3513a792b68ad89334e3522f5ce))
+
 ## [60.0.0](https://github.com/Gisat/ptr-be-core/compare/v59.0.0...v60.0.0) (2026-12-02)
 
 ### ⚠ BREAKING CHANGES
