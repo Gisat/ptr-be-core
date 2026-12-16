@@ -47,8 +47,26 @@ export {
 // Shared general code types — Nullable, Unsure, Nullish, UsurePromise
 export { type Nullable, type Nullish, type Unsure, type UsurePromise } from "./globals/coding/code.types.js";
 
-// IAM enums — authentication roles and groups shared by identity-aware services
-export { UsedAuthRoles, UsedAuthGroups } from "./globals/iam/enums.iam.js";
+// IAM permissions — grammar, matching, catalog and data-range tags shared by services
+export {
+    PERMISSION_WILDCARD,
+    PERMISSION_SUPERADMIN,
+    PERMISSION_METADATA_PUBLIC_READ,
+    METADATA_DATA_RANGES,
+    UsedPermissionServices,
+    UsedPermissionOperations,
+    UsedPermissionScopes,
+    parsePermission,
+    isPermission,
+    permissionCovers,
+    anyPermissionCovers,
+    parsePermissionsArray,
+    type ParsedPermission,
+    USED_PERMISSIONS,
+    USED_METADATA_LABEL_PERMISSIONS,
+    USED_PERMISSION_CATALOG,
+    isCatalogPermission,
+} from "./globals/iam/permissions.js";
 
 // HTTP header enums — request/response header names and values shared across services and apps
 export { UsedHeaderNames, UsedHeaderValues } from "./globals/http/enums.headers.js";

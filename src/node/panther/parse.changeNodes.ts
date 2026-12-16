@@ -8,8 +8,7 @@ import { UsedDatasourceLabels, UsedNodeLabels } from "../../globals/panther/enum
 import { validateNodeLabels } from "../api/validations.shared"
 import { isoIntervalToTimestamps, nowTimestamp } from "../../globals/coding/code.dates"
 import { csvParseNumbers, csvParseStrings } from "../../globals/coding/formats.csv"
-import { enumValuesToString, isInEnum } from "../../globals/coding/code.formating"
-import { UsedAuthGroups, UsedAuthRoles } from "../../globals/iam/enums.iam"
+import { METADATA_DATA_RANGES } from "../../globals/iam/permissions"
 
 /**
  * Parse the extras common property from raw body.
@@ -35,35 +34,73 @@ const parseExtras = (extras: unknown): Nullable<string> => {
 }
 
 /**
- * Validate an optional array of IAM enum values (roles or groups).
- * Absent values resolve to an empty array. Every provided member must belong
- * to the given enum.
+ * Parse the optional entity owner.
+ * Absent values resolve to null. Provided values must be non-empty strings,
+ * trimmed before storage.
  *
- * @param values - Raw request body value; expected to be an array of strings.
- * @param enumType - The IAM enum to validate membership against.
- * @param fieldName - Field name used in error messages.
- * @returns The validated values, or an empty array when not provided.
- * @throws {InvalidRequestError} If values is not an array or contains unknown members.
+ * @param owner - Raw request body owner value.
+ * @returns Normalized owner or null when absent.
+ * @throws {InvalidRequestError} If owner is neither a string nor null.
  */
-const parseAuthEnumArray = <T>(values: unknown, enumType: any, fieldName: string): T[] => {
-  if (values === undefined || values === null)
+const parseOwner = (owner: unknown): Nullable<string> => {
+  if (owner === undefined || owner === null)
+    return null
+
+  if (typeof owner !== "string")
+    throw new InvalidRequestError("owner must be a string or null")
+
+  const trimmed = owner.trim()
+
+  if (trimmed === "")
+    throw new InvalidRequestError("owner must not be empty")
+
+  return trimmed
+}
+
+/**
+ * Parse the entity data-range tags used for permission matching.
+ * Absent values resolve to an empty array. Every provided tag must belong to
+ * the shared metadata data-range catalog; whitespace is trimmed and duplicates
+ * are removed.
+ *
+ * @param groups - Raw request body groups value; expected to be an array of strings.
+ * @returns Normalized, duplicate-free data-range tags.
+ * @throws {InvalidRequestError} If groups is not an array or contains unknown tags.
+ */
+const parseGroups = (groups: unknown): string[] => {
+  if (groups === undefined || groups === null)
     return []
 
-  if (!Array.isArray(values))
-    throw new InvalidRequestError(`${fieldName} must be an array of strings`)
+  if (!Array.isArray(groups))
+    throw new InvalidRequestError("groups must be an array of strings")
 
-  for (const value of values) {
-    if (!isInEnum(value, enumType))
-      throw new InvalidRequestError(`${fieldName} value ${value} is not supported. Value must be one of: ${enumValuesToString(enumType)}`)
+  const allowed = new Set(METADATA_DATA_RANGES)
+
+  const parsed: string[] = []
+
+  for (const value of groups) {
+    if (typeof value !== "string")
+      throw new InvalidRequestError("groups must be an array of strings")
+
+    const trimmed = value.trim()
+
+    if (trimmed === "")
+      throw new InvalidRequestError("groups must not contain empty values")
+
+    if (!allowed.has(trimmed))
+      throw new InvalidRequestError(`groups value ${trimmed} is not supported. Value must be one of: ${METADATA_DATA_RANGES.join(", ")}`)
+
+    if (!parsed.includes(trimmed))
+      parsed.push(trimmed)
   }
 
-  return values as T[]
+  return parsed
 }
 
 /**
  * Extract and parse basic entity fields from a raw request body.
  * Fields parsed: labels, nameInternal, nameDisplay, description, key, extras,
- * owner, roles, groups.
+ * owner, groups.
  * Generates a UUID for key if not provided.
  *
  * @param bodyRaw - Raw HTTP request body.
@@ -78,7 +115,6 @@ const parseBasicNodeFromBody = (bodyRaw: unknown): PantherEntity => {
     extras,
     key,
     owner,
-    roles,
     groups
   } = bodyRaw as any
 
@@ -94,9 +130,8 @@ const parseBasicNodeFromBody = (bodyRaw: unknown): PantherEntity => {
     description: description as string ?? "",
     extras: parseExtras(extras),
     labels: labels as string[],
-    owner: owner ?? null,
-    roles: parseAuthEnumArray<UsedAuthRoles>(roles, UsedAuthRoles, "roles"),
-    groups: parseAuthEnumArray<UsedAuthGroups>(groups, UsedAuthGroups, "groups")
+    owner: parseOwner(owner),
+    groups: parseGroups(groups)
   }
 
   return basicGraphResult
