@@ -1,3 +1,13 @@
+## [62.0.0](https://github.com/Gisat/ptr-be-core/compare/v61.0.0...v62.0.0) (2026-12-17)
+
+### ⚠ BREAKING CHANGES
+
+* add required owner and groups to graph edges
+
+### Features
+
+* add required owner and groups to graph edges ([d74b12d](https://github.com/Gisat/ptr-be-core/commit/d74b12d3051b3db429128dc1f27fffd941bd0834))
+
 ## [61.0.0](https://github.com/Gisat/ptr-be-core/compare/v60.0.0...v61.0.0) (2026-12-16)
 
 ### ⚠ BREAKING CHANGES
