@@ -1,3 +1,9 @@
+## [62.1.0](https://github.com/Gisat/ptr-be-core/compare/v62.0.0...v62.1.0) (2026-12-17)
+
+### Features
+
+* include datasource and edge labels in metadata data ranges ([76bea1f](https://github.com/Gisat/ptr-be-core/commit/76bea1fcfa036ef5909aee26905427cc3d51ad41))
+
 ## [62.0.0](https://github.com/Gisat/ptr-be-core/compare/v61.0.0...v62.0.0) (2026-12-17)
 
 ### ⚠ BREAKING CHANGES
