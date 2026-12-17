@@ -5,7 +5,7 @@ import {
   USED_PERMISSION_CATALOG,
   USED_PERMISSIONS,
 } from "../../src/globals/iam/permissions"
-import { UsedNodeLabels } from "../../src/globals/panther/enums.panther"
+import { UsedDatasourceLabels, UsedEdgeLabels, UsedNodeLabels } from "../../src/globals/panther/enums.panther"
 
 describe("Permission catalog", () => {
 
@@ -29,8 +29,14 @@ describe("Permission catalog", () => {
     }
   })
 
-  it("generates read/write/delete in both scopes for every node label", () => {
-    for (const label of Object.values(UsedNodeLabels)) {
+  it("generates read/write/delete in both scopes for every node, datasource and edge label", () => {
+    const labels = [
+      ...Object.values(UsedNodeLabels),
+      ...Object.values(UsedDatasourceLabels),
+      ...Object.values(UsedEdgeLabels),
+    ]
+
+    for (const label of labels) {
       const permissions = USED_METADATA_LABEL_PERMISSIONS[label]
 
       expect(permissions).toHaveLength(6)

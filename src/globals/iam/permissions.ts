@@ -1,5 +1,5 @@
 import { InvalidRequestError } from "../../node/api/models.errors.js"
-import { UsedNodeLabels } from "../panther/enums.panther.js"
+import { UsedDatasourceLabels, UsedEdgeLabels, UsedNodeLabels } from "../panther/enums.panther.js"
 
 /**
  * Services a permission can target.
@@ -39,12 +39,20 @@ export const PERMISSION_SUPERADMIN = "*:*:*:any"
 /** Permission required for anonymous reads of public metadata entities. */
 export const PERMISSION_METADATA_PUBLIC_READ = "metadata:public:read:any"
 
+/** Every label that can be stored on a metadata node or edge. */
+const USED_GRAPH_LABELS: readonly string[] = Object.freeze([
+  ...Object.values(UsedNodeLabels),
+  ...Object.values(UsedDatasourceLabels),
+  ...Object.values(UsedEdgeLabels),
+])
+
 /**
- * Data-range tags valid on metadata entities: `public` plus every Panther node label.
+ * Data-range tags valid on metadata entities: `public` plus every Panther node,
+ * datasource, and edge label.
  */
 export const METADATA_DATA_RANGES: readonly string[] = Object.freeze([
   "public",
-  ...Object.values(UsedNodeLabels),
+  ...new Set(USED_GRAPH_LABELS),
 ])
 
 /** Parsed form of one `<service>:<data_range>:<operation>:<scope>` permission. */
@@ -237,11 +245,12 @@ const GENERATED_OPERATIONS = [
 ]
 
 /**
- * Permissions generated for each Panther node label (`metadata:<label>:<operation>:<scope>`).
+ * Permissions generated for each Panther node, datasource, and edge label
+ * (`metadata:<label>:<operation>:<scope>`).
  */
 export const USED_METADATA_LABEL_PERMISSIONS: Readonly<Record<string, readonly string[]>> =
   Object.freeze(Object.fromEntries(
-    Object.values(UsedNodeLabels).map(label => [
+    USED_GRAPH_LABELS.map(label => [
       label,
       Object.freeze(GENERATED_OPERATIONS.flatMap(operation =>
         GENERATED_SCOPES.map(scope => `metadata:${label}:${operation}:${scope}`)

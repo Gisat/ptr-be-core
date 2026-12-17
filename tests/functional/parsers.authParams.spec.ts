@@ -53,13 +53,13 @@ describe("Panther auth params parsing", () => {
     expect(node.groups).toEqual([])
   })
 
-  it("accepts node data-range tags, trims and deduplicates them", () => {
+  it("accepts node, datasource and edge data-range tags, trims and deduplicates them", () => {
     const [node] = parseParsePantherNodes([{
       ...baseNode,
-      groups: ["public", " application ", "public", "areaTreeLevel"],
+      groups: ["public", " application ", "public", "areaTreeLevel", "cloudOptimizedGeotiff", "HAS"],
     }])
 
-    expect(node.groups).toEqual(["public", "application", "areaTreeLevel"])
+    expect(node.groups).toEqual(["public", "application", "areaTreeLevel", "cloudOptimizedGeotiff", "HAS"])
   })
 
   it("rejects unknown node data-range tags", () => {
@@ -91,6 +91,12 @@ describe("Panther auth params parsing", () => {
 
     expect(edge.owner).toBe("user-uuid")
     expect(edge.groups).toEqual(["public", "application"])
+  })
+
+  it("accepts an edge label as an edge data-range tag", () => {
+    const [edge] = parseRichEdges([{ ...baseEdge, groups: ["HAS"] }])
+
+    expect(edge.groups).toEqual(["HAS"])
   })
 
   it("defaults edge groups to an empty array", () => {
