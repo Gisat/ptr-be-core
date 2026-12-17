@@ -2,88 +2,167 @@
   "nodes": [
     {
       "key": "n0",
-      "labels": ["application"],
+      "labels": [
+        "application"
+      ],
       "nameInternal": "testApp",
       "nameDisplay": "Testing Application",
       "description": "Test app for metadata testing",
-      "extras": { "source": "gisat", "tags": ["demo", "test"], "meta": { "owner": "team-x" } }
+      "extras": {
+        "source": "gisat",
+        "tags": [
+          "demo",
+          "test"
+        ],
+        "meta": {
+          "owner": "team-x"
+        }
+      },
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "key": "n1",
-      "labels": ["place"],
+      "labels": [
+        "place"
+      ],
       "nameInternal": "test",
       "nameDisplay": "displayTest",
       "description": "Long Description",
-      "bbox": [11, 22, 33, 44],
-      "geometry": "{geometry: \"here will be\"}"
+      "bbox": [
+        11,
+        22,
+        33,
+        44
+      ],
+      "geometry": "{geometry: \"here will be\"}",
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "key": "n2",
-      "labels": ["period"],
+      "labels": [
+        "period"
+      ],
       "nameInternal": "test",
       "nameDisplay": "displayTest",
       "description": "Long Description",
-      "intervalIso": "2020/2025"
+      "intervalIso": "2020/2025",
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "key": "n3",
-      "labels": ["attribute"],
+      "labels": [
+        "attribute"
+      ],
       "nameInternal": "test",
       "nameDisplay": "displayTest",
       "description": "Long Description",
       "unit": "cm",
-      "valueType": "integer"
+      "valueType": "integer",
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "key": "n4",
-      "labels": ["layer"],
+      "labels": [
+        "layer"
+      ],
       "nameInternal": "test",
       "nameDisplay": "displayTest",
-      "description": "Long Description"
+      "description": "Long Description",
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "key": "n5",
-      "labels": ["datasource", "cloudOptimizedGeotiff"],
+      "labels": [
+        "datasource",
+        "cloudOptimizedGeotiff"
+      ],
       "nameInternal": "test",
       "nameDisplay": "displayTest",
       "description": "Long Description",
       "url": "http://some.app",
       "bands": "1,2,3",
       "bandNames": "pm1, pm2, pm3",
-      "bandPeriods": "2020, 2021, 2022"
+      "bandPeriods": "2020, 2021, 2022",
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "key": "n6",
-      "labels": ["datasource", "attributeSource", "timeseries"],
+      "labels": [
+        "datasource",
+        "attributeSource",
+        "timeseries"
+      ],
       "nameInternal": "test",
       "nameDisplay": "displayTest",
       "description": "Long Description",
       "intervalIso": "2020/2025",
       "step": "year",
-      "documentId": "someVector"
+      "documentId": "someVector",
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "key": "n7",
-      "labels": ["tag"],
+      "labels": [
+        "tag"
+      ],
       "nameInternal": "test",
       "nameDisplay": "displayTest",
-      "description": "Long Description"
+      "description": "Long Description",
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "key": "n8",
-      "labels": ["datasource", "external"],
+      "labels": [
+        "datasource",
+        "external"
+      ],
       "nameInternal": "test",
       "nameDisplay": "displayTest",
       "description": "Long Description",
-      "url": "http://external.example.com/data"
+      "url": "http://external.example.com/data",
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "key": "n9",
-      "labels": ["datasource", "obj"],
+      "labels": [
+        "datasource",
+        "obj"
+      ],
       "nameInternal": "test",
       "nameDisplay": "displayTest",
       "description": "Long Description",
-      "url": "http://models.example.com/dam.obj"
+      "url": "http://models.example.com/dam.obj",
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     }
   ],
   "edges": [
@@ -91,31 +170,51 @@
       "label": "RELATED",
       "fromKey": "n0",
       "toKey": "n1",
-      "properties": {}
+      "properties": {},
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "label": "RELATED",
       "fromKey": "n0",
       "toKey": "n2",
-      "properties": {}
+      "properties": {},
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "label": "RELATED",
       "fromKey": "n0",
       "toKey": "n4",
-      "properties": {}
+      "properties": {},
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "label": "RELATED",
       "fromKey": "n0",
       "toKey": "n5",
-      "properties": {}
+      "properties": {},
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "label": "RELATED",
       "fromKey": "n5",
       "toKey": "n4",
-      "properties": {}
+      "properties": {},
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "label": "IN_POSTGIS_LOCATION",
@@ -123,19 +222,31 @@
       "toKey": "n6",
       "properties": {
         "column": "test01"
-      }
+      },
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "label": "RELATED",
       "fromKey": "n0",
       "toKey": "n3",
-      "properties": {}
+      "properties": {},
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     },
     {
       "label": "RELATED",
       "fromKey": "n0",
       "toKey": "n6",
-      "properties": {}
+      "properties": {},
+      "owner": "user-fixture",
+      "groups": [
+        "public"
+      ]
     }
   ]
 }

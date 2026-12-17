@@ -2,6 +2,7 @@ import { InvalidRequestError } from "../api/models.errors"
 import { GraphEdge, GraphRelation } from "../../globals/panther/models.edges"
 import { enumValuesToString, isInEnum } from "../../globals/coding/code.formating"
 import { UsedEdgeLabels } from "../../globals/panther/enums.panther"
+import { parseGroups, parseOwner } from "./parse.auth"
 
 /**
  * Parse and validate an array of rich edge objects from a request body.
@@ -22,7 +23,7 @@ export const parseRichEdges = (body: unknown): GraphEdge[] => {
      */
     const parseSingleEdge = (edge: unknown): GraphEdge => {
 
-        const {label, fromKey, toKey, properties } = edge as any
+        const {label, fromKey, toKey, properties, owner, groups } = edge as any
 
         // Validate label presence and type
         if (!label || typeof label !== "string")
@@ -48,7 +49,9 @@ export const parseRichEdges = (body: unknown): GraphEdge[] => {
         const parsedEdge: GraphEdge = {
             label: label as UsedEdgeLabels,
             edgeNodes: [fromKey, toKey],
-            properties: properties || {}
+            properties: properties || {},
+            owner: parseOwner(owner),
+            groups: parseGroups(groups)
         }
 
         return parsedEdge
